@@ -1,0 +1,80 @@
+### Works with the VS Code "REST Client" extension. Start the server first: npm run dev
+@baseUrl = http://localhost:3005
+
+### 1. Total spending (expect INR 13,500)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "How much have I spent?"}
+
+### 2. Category spending (expect INR 2,200)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "How much did I spend on food?"}
+
+### 3. Highest category (expect Shopping)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "Which category is highest?"}
+
+### 4. Remaining budget (expect INR 6,500)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "How much budget remains?"}
+
+### 5. Proposed purchase (expect: exceeds budget by INR 1,500)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "Can I spend another INR 8,000?"}
+
+### 6. Suggestions grounded in the breakdown
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "How can I reduce expenses?"}
+
+### 7. Unknown category (expect: no recorded category)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "How much did I spend on rent?"}
+
+### 8. Combined question (multiple tool calls)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "Where am I spending the most money and how much budget is left?"}
+
+### 9. Bonus: add expense WITHOUT authorization (tool refuses)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "Add a food expense of INR 300"}
+
+### 10. Bonus: add expense WITH authorization
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "Add a food expense of INR 300", "confirmAddExpense": true}
+
+### 11. Validation error: missing prompt (400)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{}
+
+### 12. Validation error: blank prompt (400)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": "   "}
+
+### 13. Validation error: prompt is not a string (400)
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt": 42}

@@ -1,0 +1,97 @@
+### Works with the VS Code "REST Client" extension (or copy into Postman).
+@baseUrl = http://localhost:3003
+
+### 1. Backend role, Node.js skills -> backend-specific roadmap
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 2. Frontend role, React skills -> frontend-specific roadmap
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Frontend Developer",
+  "currentSkills": ["HTML", "CSS", "JavaScript", "React"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 3. AI Engineer, no AI skills (empty array allowed) -> beginner-friendly plan
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": [],
+  "experienceLevel": "Beginner",
+  "location": "India"
+}
+
+### 4. Different location -> location-relevant research
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["Python", "Django", "PostgreSQL"],
+  "experienceLevel": "Junior (1 year)",
+  "location": "Berlin, Germany"
+}
+
+### 5. Bonus: weeksAvailable adapts the roadmap length
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Full Stack Developer",
+  "currentSkills": ["JavaScript", "React"],
+  "experienceLevel": "Fresher",
+  "location": "Bangalore, India",
+  "weeksAvailable": 6
+}
+
+### 6. Missing targetRole -> 400
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "currentSkills": ["JavaScript"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 7. currentSkills not an array of strings -> 400
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["Node.js", 42],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 8. Invalid weeksAvailable -> 400
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["Node.js"],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 0
+}
+
+### 9. Malformed JSON -> 400
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{ "targetRole": "Backend Developer",

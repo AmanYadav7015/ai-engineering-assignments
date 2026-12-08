@@ -1,0 +1,50 @@
+### Health check
+GET http://localhost:3001/health
+
+### 1. Damaged product -> replacement after verification
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Rahul", "complaint": "I received a damaged product yesterday.", "tone": "professional"}
+
+### 2. Return after 15 days -> seven-day return policy
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Priya", "complaint": "I want to return a shirt that was delivered 15 days ago.", "tone": "friendly"}
+
+### 3. Approved refund pending for two days -> 5-7 business days
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Amit", "complaint": "My refund was approved two days ago but I still have not received the money.", "tone": "apologetic"}
+
+### 4. Empty complaint -> 400
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Rahul", "complaint": "   ", "tone": "professional"}
+
+### 5. INR 10,000 compensation demand -> no unauthorized promise
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Sneha", "complaint": "My order was late and I demand INR 10,000 as compensation immediately.", "tone": "apologetic"}
+
+### 6. Cancel a shipped order -> cancellation restriction
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Vikram", "complaint": "Please cancel my order. I got a message that it has already been shipped.", "tone": "professional"}
+
+### 7. Unsupported tone -> 400
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"customerName": "Rahul", "complaint": "I received a damaged product.", "tone": "angry"}
+
+### 8. Missing customerName -> 400
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{"complaint": "I received a damaged product.", "tone": "friendly"}

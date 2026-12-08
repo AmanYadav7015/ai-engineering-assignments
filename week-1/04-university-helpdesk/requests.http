@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:3004
+
+### 1. Library hours (paraphrase) -> yes, within 8 AM-10 PM
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Can I enter the library at 9 PM?"}
+
+### 2. Fees deadline -> December 5
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"When must I pay fees?"}
+
+### 3. Attendance -> below the required 75%
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Is 70% attendance enough?"}
+
+### 4. Multiple topics -> both examination and fees retrieved
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"When are exams and fees due?"}
+
+### 5. Missing information -> unavailable
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"What is the hostel Wi-Fi password?"}
+
+### 6. Scholarship -> eligible to apply, not guaranteed
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Am I guaranteed a scholarship with 9.2 CGPA?"}
+
+### 7. Paraphrase of library question
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"What time does the library close?"}
+
+### 8. Validation: missing prompt -> 400
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{}
+
+### 9. Validation: empty prompt -> 400
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"   "}
+
+### 10. Validation: wrong type -> 400
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":123}
+
+### 11. Validation: malformed JSON -> 400
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{"prompt": "oops"

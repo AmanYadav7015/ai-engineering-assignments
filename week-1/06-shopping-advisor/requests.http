@@ -1,0 +1,68 @@
+### Works with the VS Code "REST Client" extension (or copy the curl commands from README.md)
+@base = http://localhost:3006
+
+### 1. Internal lookup - expect INR 90,000
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Price of MacBook Air?"}
+
+### 2. Filter with inclusive budget - expect Lenovo, ASUS and Dell with stock disclosed
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Laptops under or equal to INR 60,000?"}
+
+### 3. Stock check - expect out of stock
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Is Dell Inspiron available?"}
+
+### 4. Recommendation with RAM + budget + stock - expect ASUS Vivobook
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Recommend an available 16GB laptop within INR 60,000"}
+
+### 5. External comparison - expect store tool + Tavily, source links, model-uncertainty note
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Compare ASUS Vivobook with online prices"}
+
+### 6. Bundle - expect multiple lookups and a budget-aware suggestion
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "Laptop and accessories within INR 60,000"}
+
+### 7. General question - expect a direct answer with no tool calls
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "What is an operating system?"}
+
+### 8. Spec example from the assignment
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"}
+
+### 9. Invalid - empty prompt -> 400
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": "   "}
+
+### 10. Invalid - missing prompt -> 400
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{}
+
+### 11. Invalid - wrong type -> 400
+POST {{base}}/shopping/chat
+Content-Type: application/json
+
+{"prompt": 42}
