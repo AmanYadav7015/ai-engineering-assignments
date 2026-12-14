@@ -1,0 +1,24 @@
+{
+  "name": "project-reviewer-server",
+  "private": true,
+  "type": "module",
+  "description": "AI Project Submission Review Dashboard API (Week 2, Assignment 03)",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "seed": "node scripts/seed.js",
+    "evidence": "node scripts/evidence.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/google": "^0.2.20",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.13"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
