@@ -1,0 +1,26 @@
+Day 1 (1.5 hours): Introduction to React Hooks
+- learn useState and useEffect fundamentals for 50 minutes
+- revision and self-check on component lifecycle and state for 20 minutes
+- practice: build a simple counter and toggle switch component for 20 minutes
+
+Day 2 (1.5 hours): Advanced Hooks (useContext, useRef, and custom hooks)
+- learn context API, ref manipulation, and custom hook creation for 50 minutes
+- revision and self-check on hook rules and data sharing for 20 minutes
+- practice: create a custom useLocalStorage hook and theme toggler for 20 minutes
+
+Day 3 (1.5 hours): React Router Basics
+- learn route setup, dynamic routing, and navigation links for 50 minutes
+- revision and self-check on path matching and URL parameters for 20 minutes
+- practice: set up multi-page navigation for a dummy portfolio site for 20 minutes
+
+Day 4 (1.5 hours): Redux State Management
+- learn store, actions, reducers, and useDispatch/useSelector for 50 minutes
+- revision and self-check on global state flow for 20 minutes
+- practice: implement a basic shopping cart state using Redux for 20 minutes
+
+Day 5 (1.5 hours): Comprehensive Review and Capstone Practice
+- comprehensive review of hooks, routing, and Redux connections for 45 minutes
+- final self-check quiz on core React architecture for 25 minutes
+- practice: integrate a protected route with Redux authentication state for 20 minutes
+
+Total: 7.5 hours
