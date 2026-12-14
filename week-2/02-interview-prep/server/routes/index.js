@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createProfile, listProfiles, listReviews, listPracticeSets } from "../controllers/profiles.js";
+import { generatePractice, reviewPractice } from "../controllers/practice.js";
+const router = Router();
+router.route("/profiles").get(listProfiles).post(createProfile);
+router.get("/profiles/:id/reviews", listReviews);
+router.get("/profiles/:id/practice-sets", listPracticeSets);
+router.post("/practice/generate", generatePractice);
+router.post("/practice/review", reviewPractice);
+export default router;
